@@ -1,0 +1,326 @@
+---
+import BaseLayout from '@/layouts/BaseLayout.astro';
+import GoldRule from '@/components/GoldRule.astro';
+---
+
+<BaseLayout
+  title="Tapas Modernas en Madrid"
+  description="AZAHAR — Tapas modernas en el corazón de Madrid. Donde la tradición española encuentra su expresión más contemporánea. Reserva tu mesa."
+>
+
+  <!-- ═══════════════════════════════════════════
+       1. HERO
+  ══════════════════════════════════════════════ -->
+  <section class="relative h-screen min-h-[600px] flex items-center justify-center overflow-hidden grain-overlay">
+    <!-- Background photo -->
+    <img
+      src="https://images.unsplash.com/photo-1414235077428-338989a2e8c0?w=1600&q=85&fit=crop"
+      alt="Interior del restaurante AZAHAR en Madrid"
+      class="absolute inset-0 w-full h-full object-cover object-center z-0"
+      loading="eager"
+    />
+    <!-- Overlay gradient -->
+    <div class="absolute inset-0 z-10 bg-gradient-to-b from-bg/75 via-bg/50 to-bg/90"></div>
+
+    <!-- Content -->
+    <div class="relative z-20 text-center px-6 max-w-4xl mx-auto">
+      <span class="eyebrow tracking-[0.35em] text-accent">Madrid · Tapas Modernas</span>
+
+      <h1 class="font-display font-light text-[clamp(4rem,12vw,9rem)] tracking-[0.08em] text-primary mt-4 leading-none">
+        AZAHAR
+      </h1>
+
+      <GoldRule class="w-16 mx-auto my-8" />
+
+      <p class="font-body text-muted text-lg md:text-xl font-light max-w-md mx-auto leading-relaxed">
+        Donde la tradición española encuentra<br class="hidden md:block" /> su expresión más contemporánea
+      </p>
+
+      <div class="flex flex-col sm:flex-row gap-4 justify-center mt-10">
+        <a
+          href="/menu"
+          class="border border-primary/40 text-primary hover:border-accent hover:text-accent px-8 py-3.5 text-xs tracking-[0.25em] uppercase font-body transition-all duration-300"
+        >
+          Nuestra Carta
+        </a>
+        <a
+          href="/contacto#reservar"
+          class="bg-accent text-bg hover:bg-accent-light px-8 py-3.5 text-xs tracking-[0.25em] uppercase font-body transition-all duration-300"
+        >
+          Reservar Mesa
+        </a>
+      </div>
+    </div>
+
+    <!-- Scroll cue -->
+    <div class="absolute bottom-8 left-1/2 -translate-x-1/2 z-20 flex flex-col items-center gap-2 opacity-50">
+      <span class="font-body text-[0.6rem] tracking-[0.3em] uppercase text-muted">Scroll</span>
+      <div class="w-px h-10 bg-gradient-to-b from-muted to-transparent"></div>
+    </div>
+  </section>
+
+
+  <!-- ═══════════════════════════════════════════
+       2. ABOUT
+  ══════════════════════════════════════════════ -->
+  <section class="bg-bg-alt">
+    <div class="max-w-7xl mx-auto grid grid-cols-1 md:grid-cols-2">
+
+      <!-- Text -->
+      <div class="flex flex-col justify-center px-8 md:px-16 py-20 md:py-28">
+        <div class="animate-on-scroll">
+          <span class="eyebrow">Nuestra Historia</span>
+          <GoldRule class="w-10 mt-4 mb-8" />
+          <h2 class="font-display font-light text-5xl md:text-6xl text-primary leading-tight">
+            La esencia de<br />Andalucía<br />en cada plato
+          </h2>
+          <p class="font-body text-muted text-base leading-relaxed mt-8 max-w-sm">
+            Nacimos del deseo de llevar la riqueza de las tapas andaluzas al ritmo de Madrid.
+            Cada receta es una conversación entre la memoria y la creatividad, entre el aceite
+            de oliva y la llama viva de la brasa.
+          </p>
+          <p class="font-body text-muted text-base leading-relaxed mt-4 max-w-sm">
+            Nuestra cocina respeta el producto, celebra el territorio y busca siempre sorprender
+            sin olvidar de dónde venimos.
+          </p>
+          <a
+            href="/menu"
+            class="inline-flex items-center gap-2 mt-8 text-accent hover:text-accent-light font-body text-xs tracking-[0.2em] uppercase transition-colors group"
+          >
+            Descubre la carta
+            <span class="transition-transform group-hover:translate-x-1">→</span>
+          </a>
+        </div>
+      </div>
+
+      <!-- Photo -->
+      <div class="relative min-h-[400px] md:min-h-0 overflow-hidden">
+        <img
+          src="https://images.unsplash.com/photo-1559339352-11d035aa65de?w=900&q=85&fit=crop"
+          alt="Interior cálido del restaurante AZAHAR"
+          class="absolute inset-0 w-full h-full object-cover"
+          loading="lazy"
+        />
+      </div>
+    </div>
+  </section>
+
+
+  <!-- ═══════════════════════════════════════════
+       3. ESPECIALIDADES
+  ══════════════════════════════════════════════ -->
+  <section class="bg-bg py-24 md:py-32">
+    <div class="max-w-7xl mx-auto px-6">
+
+      <div class="text-center mb-16 animate-on-scroll">
+        <span class="eyebrow">De la cocina al plato</span>
+        <h2 class="font-display font-light text-5xl md:text-6xl text-primary mt-3">
+          Especialidades de la Casa
+        </h2>
+        <GoldRule class="w-16 mx-auto mt-8" />
+      </div>
+
+      <div class="grid grid-cols-1 lg:grid-cols-3 gap-8">
+
+        {[
+          {
+            img: 'https://images.unsplash.com/photo-1551782450-17144efb9c50?w=700&q=85&fit=crop',
+            alt: 'Jamón Ibérico de Bellota',
+            name: 'Jamón Ibérico de Bellota',
+            desc: '36 meses de curación. La grasa infiltrada funde en el paladar liberando matices de bellota, hierba y campo extremeño.',
+          },
+          {
+            img: 'https://images.unsplash.com/photo-1529543544282-ea669407fca3?w=700&q=85&fit=crop',
+            alt: 'Croquetas de Boletus',
+            name: 'Croquetas de Boletus',
+            desc: 'Bechamel lenta y aromática, boletus edulis de temporada, crujiente que cede en el primer mordisco.',
+          },
+          {
+            img: 'https://images.unsplash.com/photo-1565299507177-b0ac66763828?w=700&q=85&fit=crop',
+            alt: 'Pulpo a la Brasa',
+            name: 'Pulpo a la Brasa',
+            desc: 'Pulpo gallego, brasa de encina, aceite de pimentón de la Vera y sal gruesa. Clásico eterno, siempre presente.',
+          },
+        ].map((dish, i) => (
+          <article
+            class="bg-bg-card group animate-on-scroll"
+            style={`transition-delay: ${i * 120}ms`}
+          >
+            <div class="overflow-hidden aspect-[4/3]">
+              <img
+                src={dish.img}
+                alt={dish.alt}
+                class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-700"
+                loading="lazy"
+              />
+            </div>
+            <div class="p-7">
+              <GoldRule class="mb-5" />
+              <h3 class="font-display font-light text-2xl text-primary">{dish.name}</h3>
+              <p class="font-body text-muted text-sm mt-3 leading-relaxed">{dish.desc}</p>
+            </div>
+          </article>
+        ))}
+      </div>
+    </div>
+  </section>
+
+
+  <!-- ═══════════════════════════════════════════
+       4. ATMOSPHERE QUOTE
+  ══════════════════════════════════════════════ -->
+  <section class="relative h-[65vh] md:h-[70vh] min-h-[420px] flex items-center justify-center overflow-hidden">
+    <img
+      src="https://images.unsplash.com/photo-1466978913421-dad2ebd01d17?w=1600&q=80&fit=crop"
+      alt="Ambiente del restaurante AZAHAR"
+      class="absolute inset-0 w-full h-full object-cover z-0"
+      loading="lazy"
+    />
+    <div class="absolute inset-0 z-10 bg-gradient-to-r from-bg/85 via-bg/65 to-bg/85"></div>
+
+    <blockquote class="relative z-20 text-center px-6 max-w-3xl mx-auto animate-on-scroll">
+      <GoldRule class="w-24 mx-auto mb-10" />
+      <p class="font-display font-light italic text-[clamp(2rem,5vw,4rem)] text-primary leading-tight">
+        "Cada tapa, una historia"
+      </p>
+      <GoldRule class="w-24 mx-auto mt-10 mb-6" />
+      <cite class="font-body text-xs tracking-[0.3em] uppercase text-accent not-italic">
+        — Chef María Solís, AZAHAR
+      </cite>
+    </blockquote>
+  </section>
+
+
+  <!-- ═══════════════════════════════════════════
+       5. MENU PREVIEW
+  ══════════════════════════════════════════════ -->
+  <section class="bg-bg-alt py-24 md:py-32">
+    <div class="max-w-4xl mx-auto px-6">
+
+      <div class="text-center mb-16 animate-on-scroll">
+        <span class="eyebrow">Un anticipo</span>
+        <h2 class="font-display font-light text-5xl text-primary mt-3">Nuestra Carta</h2>
+      </div>
+
+      <div class="grid grid-cols-1 md:grid-cols-2 gap-x-16">
+        {[
+          { name: 'Croquetas de Jamón Ibérico', desc: 'Bechamel sedosa, jamón de bellota', price: 10 },
+          { name: 'Jamón Ibérico de Bellota',   desc: 'Pan con tomate, aceite arbequina',   price: 18 },
+          { name: 'Patatas Bravas AZAHAR',       desc: 'Salsa brava, alioli de ajo negro',   price: 7  },
+          { name: 'Gambas al Ajillo',            desc: 'Ajo, guindilla, aceite virgen extra',price: 14 },
+          { name: 'Secreto Ibérico a la Brasa',  desc: 'Pisto manchego, romesco',             price: 19 },
+          { name: 'Torrija Caramelizada',        desc: 'Brioche artesano, helado de turrón', price: 8  },
+        ].map((item) => (
+          <div class="animate-on-scroll">
+            <GoldRule class="mb-0" />
+            <div class="flex items-baseline justify-between gap-4 py-4">
+              <div>
+                <p class="font-body font-medium text-primary text-sm">{item.name}</p>
+                <p class="font-body text-muted text-xs mt-0.5">{item.desc}</p>
+              </div>
+              <span class="font-display text-xl text-accent shrink-0">€{item.price}</span>
+            </div>
+          </div>
+        ))}
+      </div>
+
+      <div class="text-center mt-14 animate-on-scroll">
+        <a
+          href="/menu"
+          class="inline-flex items-center gap-2 border border-accent/60 text-accent hover:bg-accent hover:text-bg px-8 py-3.5 text-xs tracking-[0.25em] uppercase font-body transition-all duration-300"
+        >
+          Ver Carta Completa
+          <span>→</span>
+        </a>
+      </div>
+    </div>
+  </section>
+
+
+  <!-- ═══════════════════════════════════════════
+       6. GALLERY
+  ══════════════════════════════════════════════ -->
+  <section class="bg-bg py-24 md:py-32">
+    <div class="max-w-7xl mx-auto px-6">
+
+      <div class="text-center mb-12 animate-on-scroll">
+        <span class="eyebrow">Galería</span>
+        <h2 class="font-display font-light text-5xl text-primary mt-3">Momentos AZAHAR</h2>
+        <GoldRule class="w-16 mx-auto mt-8" />
+      </div>
+
+      <div class="grid grid-cols-2 md:grid-cols-3 gap-3">
+        {[
+          { src: 'https://images.unsplash.com/photo-1414235077428-338989a2e8c0?w=700&q=80&fit=crop', alt: 'Interior del restaurante', aspect: 'aspect-[3/4]' },
+          { src: 'https://images.unsplash.com/photo-1504674900247-0877df9cc836?w=700&q=80&fit=crop', alt: 'Selección de tapas',       aspect: 'aspect-[4/3]' },
+          { src: 'https://images.unsplash.com/photo-1565299507177-b0ac66763828?w=700&q=80&fit=crop', alt: 'Patatas bravas',            aspect: 'aspect-[4/3]' },
+          { src: 'https://images.unsplash.com/photo-1551782450-17144efb9c50?w=700&q=80&fit=crop', alt: 'Jamón ibérico',               aspect: 'aspect-[4/3]' },
+          { src: 'https://images.unsplash.com/photo-1528605248644-14dd04022da1?w=700&q=80&fit=crop', alt: 'Vino y tapas',             aspect: 'aspect-[3/4]' },
+          { src: 'https://images.unsplash.com/photo-1559339352-11d035aa65de?w=700&q=80&fit=crop',   alt: 'Sala del restaurante',      aspect: 'aspect-[4/3]' },
+        ].map((img) => (
+          <div class={`overflow-hidden ${img.aspect}`}>
+            <img
+              src={img.src}
+              alt={img.alt}
+              class="w-full h-full object-cover hover:opacity-80 hover:scale-105 transition-all duration-500"
+              loading="lazy"
+            />
+          </div>
+        ))}
+      </div>
+    </div>
+  </section>
+
+
+  <!-- ═══════════════════════════════════════════
+       7. RESERVAR CTA
+  ══════════════════════════════════════════════ -->
+  <section class="bg-bg-alt py-24 md:py-32">
+    <div class="max-w-3xl mx-auto px-6 text-center">
+
+      <div class="animate-on-scroll">
+        <span class="eyebrow">Sin compromiso</span>
+        <h2 class="font-display font-light text-5xl md:text-6xl text-primary mt-3">
+          Reserva tu Mesa
+        </h2>
+        <GoldRule class="w-16 mx-auto my-8" />
+        <p class="font-body text-muted text-base max-w-sm mx-auto">
+          Para grupos de más de 8 personas contáctanos directamente
+          en <a href="tel:+34915550042" class="text-accent hover:underline">+34 91 555 00 42</a>.
+        </p>
+      </div>
+
+      <form
+        class="mt-12 flex flex-col sm:flex-row gap-3 animate-on-scroll"
+        action="/contacto#reservar"
+        method="get"
+      >
+        <input
+          type="text"
+          name="nombre"
+          placeholder="Tu nombre"
+          class="form-input flex-1"
+          required
+        />
+        <input
+          type="date"
+          name="fecha"
+          class="form-input sm:w-44"
+          required
+        />
+        <select name="comensales" class="form-input sm:w-36">
+          {[1,2,3,4,5,6,7,8].map((n) => (
+            <option value={n}>{n} {n === 1 ? 'persona' : 'personas'}</option>
+          ))}
+        </select>
+        <button
+          type="submit"
+          class="bg-accent text-bg hover:bg-accent-light px-6 py-3.5 text-xs tracking-[0.2em] uppercase font-body font-medium transition-colors whitespace-nowrap"
+        >
+          Reservar
+        </button>
+      </form>
+    </div>
+  </section>
+
+</BaseLayout>

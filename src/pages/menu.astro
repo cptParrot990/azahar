@@ -1,0 +1,113 @@
+---
+import BaseLayout from '@/layouts/BaseLayout.astro';
+import GoldRule from '@/components/GoldRule.astro';
+import { menuItems, categories } from '@/data/menu';
+---
+
+<BaseLayout
+  title="Nuestra Carta"
+  description="Descubre la carta de AZAHAR: tapas frías y calientes, carnes a la brasa, postres y una cuidada selección de vinos españoles. Madrid."
+>
+
+  <!-- Page Hero -->
+  <div class="relative h-[40vh] min-h-[300px] flex items-center justify-center overflow-hidden">
+    <img
+      src="https://images.unsplash.com/photo-1504674900247-0877df9cc836?w=1600&q=80&fit=crop"
+      alt="Selección de tapas en AZAHAR"
+      class="absolute inset-0 w-full h-full object-cover z-0 opacity-40"
+      loading="eager"
+    />
+    <div class="absolute inset-0 z-10 bg-gradient-to-b from-bg/60 to-bg"></div>
+    <div class="relative z-20 text-center px-6">
+      <span class="eyebrow">AZAHAR · Madrid</span>
+      <h1 class="font-display font-light text-[clamp(3.5rem,9vw,7rem)] tracking-[0.08em] text-primary mt-3 leading-none">
+        Nuestra Carta
+      </h1>
+    </div>
+  </div>
+
+  <!-- Sticky category nav -->
+  <nav
+    class="sticky z-40 bg-bg/95 backdrop-blur-sm border-b border-white/5 py-4"
+    style="top: var(--navbar-height)"
+    aria-label="Categorías de la carta"
+  >
+    <div class="max-w-4xl mx-auto px-6 flex gap-6 md:gap-10 overflow-x-auto scrollbar-hide">
+      {categories.map(({ id, label }) => (
+        <a
+          href={`#${id}`}
+          class="font-body text-xs tracking-[0.2em] uppercase text-muted hover:text-accent transition-colors whitespace-nowrap shrink-0 py-1"
+        >
+          {label}
+        </a>
+      ))}
+    </div>
+  </nav>
+
+  <!-- Menu sections -->
+  <div class="bg-bg">
+    {categories.map(({ id, label }) => {
+      const items = menuItems.filter((item) => item.category === id);
+      return (
+        <section id={id} class="py-16 md:py-20 border-b border-white/5 scroll-mt-32">
+          <div class="max-w-4xl mx-auto px-6">
+
+            <!-- Category heading between two GoldRules -->
+            <div class="flex items-center gap-6 mb-12 animate-on-scroll">
+              <GoldRule class="flex-1" />
+              <h2 class="font-display font-light text-3xl md:text-4xl tracking-widest text-primary whitespace-nowrap">
+                {label}
+              </h2>
+              <GoldRule class="flex-1" />
+            </div>
+
+            <!-- Items grid -->
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-x-16">
+              {items.map((item, i) => (
+                <div
+                  class="animate-on-scroll"
+                  style={`transition-delay: ${(i % 2) * 80}ms`}
+                >
+                  <GoldRule class="mb-0" />
+                  <div class="flex items-start justify-between gap-4 py-5">
+                    <div class="flex-1 min-w-0">
+                      <p class="font-body font-medium text-primary text-sm leading-snug">
+                        {item.name}
+                      </p>
+                      <p class="font-body text-muted text-xs mt-1 leading-relaxed">
+                        {item.description}
+                      </p>
+                    </div>
+                    <span class="font-display text-xl text-accent shrink-0 leading-tight">
+                      €{item.price}
+                    </span>
+                  </div>
+                </div>
+              ))}
+            </div>
+
+          </div>
+        </section>
+      );
+    })}
+  </div>
+
+  <!-- Allergens note + CTA -->
+  <section class="bg-bg-alt py-16">
+    <div class="max-w-4xl mx-auto px-6 text-center animate-on-scroll">
+      <GoldRule class="w-16 mx-auto mb-8" />
+      <p class="font-body text-muted text-xs tracking-wide leading-relaxed max-w-lg mx-auto">
+        Si tienes alguna alergia o intolerancia alimentaria, por favor indícalo
+        al personal de sala antes de realizar tu pedido. Todos los precios incluyen IVA.
+      </p>
+      <GoldRule class="w-16 mx-auto mt-8 mb-10" />
+      <a
+        href="/contacto#reservar"
+        class="inline-flex items-center gap-2 bg-accent text-bg hover:bg-accent-light px-8 py-3.5 text-xs tracking-[0.25em] uppercase font-body font-medium transition-colors"
+      >
+        Reservar Mesa →
+      </a>
+    </div>
+  </section>
+
+</BaseLayout>
